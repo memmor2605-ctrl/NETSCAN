@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Rozpakuj projekt
-        run: unzip -o NET-SIM.zip -x '.github/*'
+        run: unzip -o NET-SCAN.zip -x '.github/*'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,6 +24,6 @@ jobs:
       - run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: netsim-debug-apk
+          name: netscan-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
