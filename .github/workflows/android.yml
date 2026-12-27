@@ -7,14 +7,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Locate project
         run: |
-          ZIP=$(ls NET-SCAN-2?1*.zip 2>/dev/null | head -1)
+          ls -la
+          ZIP=""
+          for f in SEE-NET*FINAL*.zip SEE-NET*.zip SEE_NET*.zip; do
+            if [ -f "$f" ]; then ZIP="$f"; break; fi
+          done
           if [ -n "$ZIP" ]; then
             unzip -q "$ZIP" -d build-src
             F=$(find build-src -name settings.gradle.kts | head -1)
           else
             F=$(find . -maxdepth 2 -name settings.gradle.kts | head -1)
           fi
-          test -n "$F" || { echo "::error::Upload NET-SCAN-2.1-FINAL.zip or the unzipped project to the repository"; exit 1; }
+          test -n "$F" || { echo "::error::Upload SEE-NET-CYBER-INTELLIGENCE-FINAL.zip or the unzipped project to the repository"; exit 1; }
           echo "ROOT=$(dirname "$F")" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
@@ -26,7 +30,7 @@ jobs:
         run: gradle testDebugUnitTest assembleDebug --stacktrace 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
         with:
-          name: NET-SCAN-2.1-DEBUG-APK
+          name: SEE-NET-DEBUG-APK
           path: ${{ env.ROOT }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - if: failure()
