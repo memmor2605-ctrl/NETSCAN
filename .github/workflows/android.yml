@@ -24,15 +24,19 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - name: Test and build
+      - name: Build APK
         shell: bash
         working-directory: ${{ env.ROOT }}
-        run: gradle testDebugUnitTest assembleDebug --stacktrace 2>&1 | tee build.log
+        run: gradle assembleDebug --stacktrace 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
         with:
           name: SEE-NET-DEBUG-APK
           path: ${{ env.ROOT }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Unit tests
+        shell: bash
+        working-directory: ${{ env.ROOT }}
+        run: gradle testDebugUnitTest 2>&1 | tee -a build.log
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
